@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Dashboard - ServiceConnect</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav container">
+            <div class="logo">ServiceConnect</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/provider">Dashboard</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Login/Register Section -->
+            <div id="authSection">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Professional Access</h2>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                        <button class="btn btn-primary" onclick="showLogin()">Login</button>
+                        <button class="btn btn-secondary" onclick="showRegister()">Register</button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <div id="loginForm" class="hidden">
+                        <h3 style="margin-bottom: 1rem;">Login to Your Account</h3>
+                        <form onsubmit="login(event)">
+                            <div class="form-group">
+                                <label for="loginEmail">Email</label>
+                                <input type="email" id="loginEmail" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="loginPassword">Password</label>
+                                <input type="password" id="loginPassword" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Login</button>
+                        </form>
+                    </div>
+
+                    <!-- Register Form -->
+                    <div id="registerForm" class="hidden">
+                        <h3 style="margin-bottom: 1rem;">Create Professional Account</h3>
+                        <form onsubmit="register(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name</label>
+                                    <input type="text" id="firstName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name</label>
+                                    <input type="text" id="lastName" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Register</button>
+                        </form>
+                    </div>
+
+                    <!-- Verification Form -->
+                    <div id="verificationForm" class="hidden">
+                        <h3 style="margin-bottom: 1rem;">Verify Your Account</h3>
+                        <p>Please enter the 6-digit verification code sent to your email/phone:</p>
+                        <form onsubmit="verify(event)">
+                            <div class="form-group">
+                                <label for="verificationCode">Verification Code</label>
+                                <input type="text" id="verificationCode" class="form-control" maxlength="6" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Verify</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboardSection" class="hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Welcome, <span id="userName"></span>!</h2>
+                        <p>Manage your professional profile and find service opportunities</p>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="showProfile()">My Profile</button>
+                        <button class="btn btn-secondary" onclick="showAvailableJobs()">Available Jobs</button>
+                        <button class="btn btn-secondary" onclick="showMyApplications()">My Applications</button>
+                        <button class="btn btn-secondary" onclick="showActiveJobs()">Active Jobs</button>
+                    </div>
+                </div>
+
+                <!-- Profile Section -->
+                <div id="profileSection" class="card hidden">
+                    <div class="card-header">
+                        <h3 class="card-title">Professional Profile</h3>
+                        <p>Complete your profile to attract more customers</p>
+                    </div>
+                    
+                    <form onsubmit="updateProfile(event)" enctype="multipart/form-data">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="profession">Profession/Trade</label>
+                                <input type="text" id="profession" class="form-control" placeholder="e.g., Plumber, Electrician, Tutor">
+                            </div>
+                            <div class="form-group">
+                                <label for="experience">Years of Experience</label>
+                                <select id="experience" class="form-control">
+                                    <option value="">Select Experience</option>
+                                    <option value="0-1">0-1 years</option>
+                                    <option value="2-5">2-5 years</option>
+                                    <option value="6-10">6-10 years</option>
+                                    <option value="10+">10+ years</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="skills">Skills & Specializations</label>
+                            <textarea id="skills" class="form-control" rows="3" placeholder="List your key skills, certifications, and specializations..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="workHistory">Work History</label>
+                            <textarea id="workHistory" class="form-control" rows="4" placeholder="Describe your relevant work experience, previous employers, notable projects..."></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="location">Service Area</label>
+                                <input type="text" id="location" class="form-control" placeholder="City, State or specific areas you serve">
+                            </div>
+                            <div class="form-group">
+                                <label for="hourlyRate">Hourly Rate ($)</label>
+                                <input type="number" id="hourlyRate" class="form-control" placeholder="Your hourly rate">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="availability">Availability</label>
+                            <select id="availability" class="form-control">
+                                <option value="">Select Availability</option>
+                                <option value="full-time">Full-time (40+ hours/week)</option>
+                                <option value="part-time">Part-time (20-39 hours/week)</option>
+                                <option value="weekends">Weekends only</option>
+                                <option value="evenings">Evenings only</option>
+                                <option value="flexible">Flexible schedule</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bio">Professional Bio</label>
+                            <textarea id="bio" class="form-control" rows="3" placeholder="Tell customers about yourself, your approach to work, and what makes you unique..."></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="photo">Profile Photo</label>
+                            <input type="file" id="photo" class="form-control" accept="image/*">
+                            <small style="color: #666;">Upload a professional photo to increase trust with customers</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="certifications">Certifications & Licenses</label>
+                            <textarea id="certifications" class="form-control" rows="2" placeholder="List any relevant certifications, licenses, or credentials..."></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block">Update Profile</button>
+                    </form>
+                </div>
+
+                <!-- Available Jobs Section -->
+                <div id="availableJobsSection" class="hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Available Service Requests</h3>
+                            <p>Browse and apply to service requests that match your skills</p>
+                        </div>
+                        <div id="availableJobsList"></div>
+                    </div>
+                </div>
+
+                <!-- My Applications Section -->
+                <div id="myApplicationsSection" class="hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">My Applications</h3>
+                            <p>Track the status of your job applications</p>
+                        </div>
+                        <div id="applicationsList"></div>
+                    </div>
+                </div>
+
+                <!-- Active Jobs Section -->
+                <div id="activeJobsSection" class="hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Active Jobs</h3>
+                            <p>Jobs you've been selected for and are currently working on</p>
+                        </div>
+                        <div id="activeJobsList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/provider.js"></script>
+</body>
+</html>

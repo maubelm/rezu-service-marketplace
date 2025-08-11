@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - ServiceConnect</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav container">
+            <div class="logo">ServiceConnect Admin</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/admin">Dashboard</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="card">
+                <div class="card-header">
+                    <h2 class="card-title">Admin Dashboard</h2>
+                    <p>Manage users, monitor platform activity, and oversee service operations</p>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
+                    <div class="card" style="text-align: center; background: linear-gradient(135deg, #28a745, #20c997);">
+                        <h3 style="color: white; margin-bottom: 0.5rem;">Total Users</h3>
+                        <p style="color: white; font-size: 2rem; font-weight: bold;" id="totalUsers">0</p>
+                    </div>
+                    <div class="card" style="text-align: center; background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <h3 style="color: white; margin-bottom: 0.5rem;">Active Jobs</h3>
+                        <p style="color: white; font-size: 2rem; font-weight: bold;" id="activeJobs">0</p>
+                    </div>
+                    <div class="card" style="text-align: center; background: linear-gradient(135deg, #ffc107, #fd7e14);">
+                        <h3 style="color: white; margin-bottom: 0.5rem;">Providers</h3>
+                        <p style="color: white; font-size: 2rem; font-weight: bold;" id="totalProviders">0</p>
+                    </div>
+                    <div class="card" style="text-align: center; background: linear-gradient(135deg, #17a2b8, #6f42c1);">
+                        <h3 style="color: white; margin-bottom: 0.5rem;">Customers</h3>
+                        <p style="color: white; font-size: 2rem; font-weight: bold;" id="totalCustomers">0</p>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                    <button class="btn btn-primary" onclick="showUsers()">Manage Users</button>
+                    <button class="btn btn-secondary" onclick="showJobs()">Monitor Jobs</button>
+                    <button class="btn btn-secondary" onclick="showReports()">View Reports</button>
+                    <button class="btn btn-secondary" onclick="showSettings()">System Settings</button>
+                </div>
+            </div>
+
+            <!-- Users Management Section -->
+            <div id="usersSection" class="card hidden">
+                <div class="card-header">
+                    <h3 class="card-title">User Management</h3>
+                    <p>View and manage all registered users</p>
+                </div>
+                
+                <div style="margin-bottom: 1rem;">
+                    <input type="text" id="userSearch" class="form-control" placeholder="Search users by name or email..." onkeyup="filterUsers()">
+                </div>
+                
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background-color: #f8f9fa;">
+                                <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Name</th>
+                                <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Email</th>
+                                <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Type</th>
+                                <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Verified</th>
+                                <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Status</th>
+                                <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Joined</th>
+                                <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6; min-width: 300px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userTableBody">
+                            <!-- Users will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Jobs Monitoring Section -->
+            <div id="jobsSection" class="card hidden">
+                <div class="card-header">
+                    <h3 class="card-title">Job Monitoring</h3>
+                    <p>Monitor all service requests and their status</p>
+                </div>
+                
+                <div style="display: flex; gap: 1rem; margin-bottom: 1rem; flex-wrap: wrap;">
+                    <input type="text" id="jobSearch" class="form-control" placeholder="Search jobs by title or requester..." onkeyup="filterJobs()" style="flex: 1; min-width: 250px;">
+                    <select id="jobStatusFilter" class="form-control" onchange="filterJobs()" style="max-width: 150px;">
+                        <option value="">All Statuses</option>
+                        <option value="open">Open</option>
+                        <option value="in-progress">In Progress</option>
+                        <option value="completed">Completed</option>
+                        <option value="suspended">Suspended</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                    <select id="moderationFilter" class="form-control" onchange="filterJobs()" style="max-width: 150px;">
+                        <option value="">All Moderation</option>
+                        <option value="pending">Pending</option>
+                        <option value="approved">Approved</option>
+                        <option value="rejected">Rejected</option>
+                    </select>
+                </div>
+                
+                <div style="overflow-x: auto;">
+                    <table style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background-color: #f8f9fa;">
+                                <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Job Title</th>
+                                <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Requester</th>
+                                <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Budget</th>
+                                <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Status</th>
+                                <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Moderation</th>
+                                <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Location</th>
+                                <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6;">Created</th>
+                                <th style="padding: 1rem; text-align: left; border-bottom: 2px solid #dee2e6; min-width: 350px;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="jobTableBody">
+                            <!-- Jobs will be populated here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Reports Section -->
+            <div id="reportsSection" class="card hidden">
+                <div class="card-header">
+                    <h3 class="card-title">Platform Reports</h3>
+                    <p>Analytics and insights about platform usage</p>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                    <div>
+                        <h4 style="color: #667eea; margin-bottom: 1rem;">User Growth</h4>
+                        <div style="height: 200px; background-color: #f8f9fa; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #666;">
+                            📈 User Growth Chart
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 style="color: #667eea; margin-bottom: 1rem;">Job Categories</h4>
+                        <div style="height: 200px; background-color: #f8f9fa; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #666;">
+                            🥧 Category Distribution
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 style="color: #667eea; margin-bottom: 1rem;">Revenue Trends</h4>
+                        <div style="height: 200px; background-color: #f8f9fa; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #666;">
+                            💰 Revenue Chart
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 style="color: #667eea; margin-bottom: 1rem;">Platform Activity</h4>
+                        <div style="height: 200px; background-color: #f8f9fa; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: #666;">
+                            📊 Activity Metrics
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Settings Section -->
+            <div id="settingsSection" class="card hidden">
+                <div class="card-header">
+                    <h3 class="card-title">System Settings</h3>
+                    <p>Configure platform settings and parameters</p>
+                </div>
+                
+                <form onsubmit="updateSettings(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="platformFee">Platform Fee (%)</label>
+                            <input type="number" id="platformFee" class="form-control" value="5" min="0" max="50" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="maxJobRadius">Max Job Search Radius (miles)</label>
+                            <input type="number" id="maxJobRadius" class="form-control" value="25" min="1" max="100">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="minProviderRating">Minimum Provider Rating</label>
+                            <input type="number" id="minProviderRating" class="form-control" value="3.0" min="1" max="5" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label for="jobExpiryDays">Job Expiry (days)</label>
+                            <input type="number" id="jobExpiryDays" class="form-control" value="30" min="1" max="365">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="autoApproveProviders"> Auto-approve new providers
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="enableNotifications" checked> Enable push notifications
+                        </label>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="enableGeolocation" checked> Enable location services
+                        </label>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Update Settings</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Job Details Modal -->
+    <div id="jobDetailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('jobDetailsModal')">&times;</span>
+            <div id="jobDetailsContent">
+                <!-- Job details will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Edit Job Modal -->
+    <div id="editJobModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('editJobModal')">&times;</span>
+            <div id="editJobContent">
+                <!-- Edit job form will be populated here -->
+            </div>
+            <div style="margin-top: 1rem; text-align: right;">
+                <button class="btn btn-secondary" onclick="closeModal('editJobModal')" style="margin-right: 0.5rem;">Cancel</button>
+                <button class="btn btn-primary" onclick="saveJobEdit()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/admin.js"></script>
+</body>
+</html>

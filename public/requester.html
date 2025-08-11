@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard - ServiceConnect</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav container">
+            <div class="logo">ServiceConnect</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/requester">Dashboard</a></li>
+                <li><a href="#" onclick="logout()">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <!-- Login/Register Section -->
+            <div id="authSection">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Customer Access</h2>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; margin-bottom: 2rem;">
+                        <button class="btn btn-primary" onclick="showLogin()">Login</button>
+                        <button class="btn btn-secondary" onclick="showRegister()">Register</button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <div id="loginForm" class="hidden">
+                        <h3 style="margin-bottom: 1rem;">Login to Your Account</h3>
+                        <form onsubmit="login(event)">
+                            <div class="form-group">
+                                <label for="loginEmail">Email</label>
+                                <input type="email" id="loginEmail" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="loginPassword">Password</label>
+                                <input type="password" id="loginPassword" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Login</button>
+                        </form>
+                    </div>
+
+                    <!-- Register Form -->
+                    <div id="registerForm" class="hidden">
+                        <h3 style="margin-bottom: 1rem;">Create Customer Account</h3>
+                        <form onsubmit="register(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name</label>
+                                    <input type="text" id="firstName" class="form-control" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name</label>
+                                    <input type="text" id="lastName" class="form-control" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email</label>
+                                <input type="email" id="email" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-control" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="password">Password</label>
+                                <input type="password" id="password" class="form-control" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Register</button>
+                        </form>
+                    </div>
+
+                    <!-- Verification Form -->
+                    <div id="verificationForm" class="hidden">
+                        <h3 style="margin-bottom: 1rem;">Verify Your Account</h3>
+                        <p>Please enter the 6-digit verification code sent to your email/phone:</p>
+                        <form onsubmit="verify(event)">
+                            <div class="form-group">
+                                <label for="verificationCode">Verification Code</label>
+                                <input type="text" id="verificationCode" class="form-control" maxlength="6" required>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Verify</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <div id="dashboardSection" class="hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title">Welcome, <span id="userName"></span>!</h2>
+                        <p>Post service requests and find the perfect professional for your needs</p>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap;">
+                        <button class="btn btn-primary" onclick="showPostJob()">Post New Service Request</button>
+                        <button class="btn btn-secondary" onclick="showMyJobs()">My Service Requests</button>
+                        <button class="btn btn-secondary" onclick="showProviders()">Browse Professionals</button>
+                    </div>
+                </div>
+
+                <!-- Post Job Form -->
+                <div id="postJobSection" class="card hidden">
+                    <div class="card-header">
+                        <h3 class="card-title">Post Service Request</h3>
+                    </div>
+                    
+                    <form onsubmit="postJob(event)">
+                        <div class="form-group">
+                            <label for="jobTitle">Service Title</label>
+                            <input type="text" id="jobTitle" class="form-control" placeholder="e.g., Plumbing Repair, House Cleaning" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="jobCategory">Category</label>
+                            <select id="jobCategory" class="form-control" required>
+                                <option value="">Select Category</option>
+                                <option value="home-services">Home Services</option>
+                                <option value="automotive">Automotive</option>
+                                <option value="technology">Technology</option>
+                                <option value="health-wellness">Health & Wellness</option>
+                                <option value="education">Education</option>
+                                <option value="business">Business Services</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="jobDescription">Description</label>
+                            <textarea id="jobDescription" class="form-control" rows="4" placeholder="Describe what you need done..." required></textarea>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="experienceLevel">Required Experience Level</label>
+                                <select id="experienceLevel" class="form-control" required>
+                                    <option value="">Select Level</option>
+                                    <option value="entry">Entry Level</option>
+                                    <option value="intermediate">Intermediate</option>
+                                    <option value="expert">Expert</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="urgency">Urgency</label>
+                                <select id="urgency" class="form-control" required>
+                                    <option value="">Select Urgency</option>
+                                    <option value="immediate">Immediate (within 1 hour)</option>
+                                    <option value="today">Today</option>
+                                    <option value="this-week">This Week</option>
+                                    <option value="flexible">Flexible</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="location">Service Location</label>
+                            <input type="text" id="location" class="form-control" placeholder="Enter address or area" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="budget">Budget Range (Optional)</label>
+                            <input type="text" id="budget" class="form-control" placeholder="e.g., $50-100">
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-block">Post Service Request</button>
+                    </form>
+                </div>
+
+                <!-- My Jobs Section -->
+                <div id="myJobsSection" class="hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">My Service Requests</h3>
+                        </div>
+                        <div id="jobsList"></div>
+                    </div>
+                </div>
+
+                <!-- Providers Section -->
+                <div id="providersSection" class="hidden">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">Available Professionals</h3>
+                        </div>
+                        <div class="map-container">
+                            <p>🗺️ Interactive Map View (Google Maps Integration)</p>
+                            <p>Click on markers to view professional profiles</p>
+                        </div>
+                        <div id="providersList"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/requester.js"></script>
+</body>
+</html>

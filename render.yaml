@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: service-marketplace-backend
+    env: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        value: ./database.db
+    autoDeploy: false
